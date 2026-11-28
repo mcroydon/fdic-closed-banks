@@ -3,16 +3,14 @@ import './globals.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500'],
   variable: '--font-serif',
   display: 'swap',
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -26,6 +24,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://closingbanks.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Closing Banks — FDIC Failed Bank Tracker',
   description:
     'Tracking how long it has been since the FDIC closed a bank, with a complete searchable ledger of U.S. bank closures since 2000.',

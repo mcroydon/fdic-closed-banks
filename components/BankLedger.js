@@ -183,12 +183,21 @@ export default function BankLedger({ banks, years, states }) {
           <table className={styles.table}>
             <thead>
               <tr>
-                <th scope="col" className={styles.colInstitution}>
+                <th
+                  scope="col"
+                  className={styles.colInstitution}
+                  aria-sort={
+                    sortField === 'name'
+                      ? sortDir === 'asc'
+                        ? 'ascending'
+                        : 'descending'
+                      : 'none'
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort('name')}
                     className={styles.sortButton}
-                    aria-label="Sort by institution name"
                   >
                     Institution
                     <span className={styles.sortIndicator} aria-hidden="true">
@@ -199,12 +208,21 @@ export default function BankLedger({ banks, years, states }) {
                 <th scope="col" className={styles.colAcquirer}>
                   Acquiring Institution
                 </th>
-                <th scope="col" className={styles.colDate}>
+                <th
+                  scope="col"
+                  className={styles.colDate}
+                  aria-sort={
+                    sortField === 'date'
+                      ? sortDir === 'asc'
+                        ? 'ascending'
+                        : 'descending'
+                      : 'none'
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort('date')}
                     className={`${styles.sortButton} ${styles.sortButtonRight}`}
-                    aria-label="Sort by closing date"
                   >
                     Closed
                     <span className={styles.sortIndicator} aria-hidden="true">

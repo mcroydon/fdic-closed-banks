@@ -10,6 +10,8 @@ Live at [closingbanks.com](https://closingbanks.com) — tracks how long it has 
 
 ## Development
 
+Requires Node.js 24+.
+
 ```bash
 npm install
 npm run dev
