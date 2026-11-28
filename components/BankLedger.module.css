@@ -190,6 +190,20 @@
   line-height: 1.35;
 }
 
+.bankLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.bankLink:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 .bankSub {
   margin-top: 0.2rem;
   display: flex;

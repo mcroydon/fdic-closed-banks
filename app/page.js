@@ -2,6 +2,7 @@ import BankLedger from '@/components/BankLedger';
 import {
   FDIC_CSV_URL,
   FDIC_LIST_URL,
+  FDIC_ORIGIN,
   fetchClosedBanksData,
 } from '@/lib/banks';
 
@@ -44,8 +45,22 @@ export default async function HomePage() {
           </h1>
 
           <p className="mostRecent">
-            Most recent: <strong>{mostRecent.name}</strong> in {mostRecent.city},{' '}
-            {mostRecent.state} — closed {mostRecent.closingFormatted}
+            Most recent:{' '}
+            <strong>
+              {mostRecent.fdicPath ? (
+                <a
+                  href={`${FDIC_ORIGIN}${mostRecent.fdicPath}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {mostRecent.name}
+                </a>
+              ) : (
+                mostRecent.name
+              )}
+            </strong>{' '}
+            in {mostRecent.city}, {mostRecent.state} — closed{' '}
+            {mostRecent.closingFormatted}
             {hasAcquirer
               ? `, acquired by ${mostRecent.acquiringInstitution}.`
               : ', with no acquiring institution.'}

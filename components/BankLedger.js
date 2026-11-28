@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import styles from './BankLedger.module.css';
 
+const FDIC_ORIGIN = 'https://www.fdic.gov';
 const PAGE_SIZE_OPTIONS = [25, 50, 100];
 
 export default function BankLedger({ banks, years, states }) {
@@ -239,7 +240,20 @@ export default function BankLedger({ banks, years, states }) {
                 return (
                   <tr key={bank.id} className={styles.row}>
                     <td className={styles.cellInstitution}>
-                      <div className={styles.bankName}>{bank.name}</div>
+                      <div className={styles.bankName}>
+                        {bank.fdicPath ? (
+                          <a
+                            href={`${FDIC_ORIGIN}${bank.fdicPath}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.bankLink}
+                          >
+                            {bank.name}
+                          </a>
+                        ) : (
+                          bank.name
+                        )}
+                      </div>
                       <div className={styles.bankSub}>
                         <span>
                           {bank.city}, {bank.state}
